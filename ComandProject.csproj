@@ -1,0 +1,21 @@
+<Project Sdk="Godot.NET.Sdk/4.6.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>ComandProject</RootNamespace>
+    <AssemblyName>ComandProject</AssemblyName>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Reference F# GameLogic project -->
+  <ItemGroup>
+    <ProjectReference Include="src/GameLogic/GameLogic.fsproj" />
+  </ItemGroup>
+
+  <!-- Copy Prolog rules to output -->
+  <ItemGroup>
+    <Content Include="src/PrologRules/*.pl">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

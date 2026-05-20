@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ComandProject/Scripts/Ghost.cs" id="1_gh"]
+
+[sub_resource type="CircleShape2D" id="circle_shape"]
+radius = 14.0
+
+[node name="Ghost" type="Area2D"]
+script = ExtResource("1_gh")
+collision_layer = 4
+collision_mask = 1
+GhostId = 0
+GhostColor = Color(1, 0, 0, 1)
+NormalSpeed = 120.0
+FrightenedSpeed = 60.0
+EatenSpeed = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("circle_shape")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.9, 0.9)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

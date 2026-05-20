@@ -1,0 +1,35 @@
+<Project Sdk="Godot.NET.Sdk/4.6.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>ComandProject</RootNamespace>
+    <AssemblyName>ComandProject</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../GameLogic/GameLogic.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../PrologRules/*.pl">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Copy all output DLLs to the Godot project root .godot dir after every build -->
+  <Target Name="CopyDllsToGodotRoot" AfterTargets="Build">
+    <PropertyGroup>
+      <RootGodotBinDir>$(MSBuildThisFileDirectory)../../.godot/mono/temp/bin/$(Configuration)/</RootGodotBinDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(RootGodotBinDir)" />
+    <ItemGroup>
+      <AllOutputDlls Include="$(OutputPath)*.dll" />
+      <AllOutputDlls Include="$(OutputPath)*.pdb" />
+    </ItemGroup>
+    <Copy
+      SourceFiles="@(AllOutputDlls)"
+      DestinationFolder="$(RootGodotBinDir)"
+      SkipUnchangedFiles="true"
+      ContinueOnError="true" />
+  </Target>
+</Project>

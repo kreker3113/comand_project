@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ComandProject/Scripts/Pellet.cs" id="1_pl"]
+
+[sub_resource type="CircleShape2D" id="circle_shape"]
+radius = 6.0
+
+[node name="Pellet" type="Area2D"]
+script = ExtResource("1_pl")
+collision_layer = 8
+collision_mask = 2
+IsPowerPellet = false
+Points = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("circle_shape")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

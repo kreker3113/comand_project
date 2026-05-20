@@ -1,0 +1,21 @@
+# Godot
+.godot/
+*.uid
+*.import
+*.tmp
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
